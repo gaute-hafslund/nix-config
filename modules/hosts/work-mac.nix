@@ -11,5 +11,8 @@ in
 
     primaryUser = "gaute.hagen.hallingstad@hafslund.no";
     system.stateVersion = 6;
+
+    # Nix itself is managed by Determinate's daemon, not by nix-darwin.
+    nix.enable = false;
   };
 }
