@@ -13,12 +13,14 @@
     in
     {
       home.packages = with pkgs; [
-        # Go toolchain — matches happi.operator `make lint` (golangci-lint v2 with gci/gofumpt/golines)
+        # Go toolchain. happi.operator `make lint` uses gci/gofumpt/golines —
+        # gci is broken in current nixpkgs, so on save we use goimports + gofumpt
+        # + golines and rely on `make lint-fix` to enforce the project-specific
+        # gci section ordering at PR time.
         gopls
         gotools
         golangci-lint
         gofumpt
-        gci
         golines
         delve
 
@@ -29,7 +31,7 @@
         markdownlint-cli
         nixd
         nixfmt-rfc-style
-        nodePackages.prettier
+        prettier
         pyright
         ruff
         shellcheck
@@ -145,28 +147,16 @@
             Go = {
               tab_size = 4;
               hard_tabs = true;
-              # Format chain mirrors `gci` + `gofumpt` + `golines` from the
-              # happi.operator .golangci.toml so saves match `make lint`.
+              # `gci` is broken in current nixpkgs — fall back to goimports +
+              # gofumpt + golines on save. Run `make lint-fix` before pushing
+              # to apply the project's gci section ordering.
               formatter = [
                 {
                   external = {
-                    command = "gci";
+                    command = "goimports";
                     arguments = [
-                      "write"
-                      "--skip-generated"
-                      "-s"
-                      "standard"
-                      "-s"
-                      "default"
-                      "-s"
-                      "prefix(github.com/HafslundEcoVannkraft,github.com/hafslundkraft)"
-                      "-s"
-                      "blank"
-                      "-s"
-                      "dot"
-                      "-s"
-                      "localmodule"
-                      "-"
+                      "-local"
+                      "github.com/HafslundEcoVannkraft,github.com/hafslundkraft"
                     ];
                   };
                 }
