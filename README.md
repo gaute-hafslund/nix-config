@@ -1,16 +1,13 @@
-# NixOS & nix-darwin Configurations
+# nix-darwin config
 
-A single Nix flake covering my NixOS hosts and macOS hosts.
+A single Nix flake managing my macOS workstation. Forked from
+[AlexNabokikh/nix-config](https://github.com/AlexNabokikh/nix-config) and
+trimmed down to Mac-only.
 
-The repo follows the [dendritic pattern](https://github.com/mightyiam/dendritic).
+The repo follows the [dendritic pattern](https://github.com/mightyiam/dendritic):
+every file under `modules/` is auto-imported by [`import-tree`](https://github.com/vic/import-tree).
 
 ## Showcase
-
-### Hyprland / Niri
-
-![linux](./assets/screenshots/linux.png)
-
-### macOS
 
 ![macos](./assets/screenshots/mac.png)
 
@@ -21,24 +18,37 @@ The repo follows the [dendritic pattern](https://github.com/mightyiam/dendritic)
 ├── flake.nix         # Inputs; imports everything in modules/
 ├── Makefile          # Common rebuild, update, and check commands
 └── modules/
-    ├── base.nix      # Composes features into nixos.base, darwin.base, homeManager.base
-    ├── profile/      # Identity and shared appearance settings
-    ├── hosts/        # Hosts definitions
-    ├── nixos/        # NixOS-only system features
-    ├── darwin/       # macOS-only system features
-    ├── desktop/      # Shared compositor config (gtk, qt, cursor, idle, …)
-    │   └── wm/       # Window manager choices (hyprland, niri, aerospace)
-    ├── programs/     # Home-Manager program modules (alacritty, git, neovim, tmux, zsh, …)
+    ├── base.nix      # Composes features into darwin.base and homeManager.base
+    ├── profile/      # Identity and shared appearance settings (fonts, catppuccin)
+    ├── hosts/        # Host definitions (one per Mac)
+    ├── darwin/       # macOS system features (keyboard, sudo, system-preferences)
+    ├── desktop/wm/   # Window manager (aerospace)
+    ├── programs/     # Home-Manager program modules (ghostty, zed, git, tmux, zsh, …)
     └── *.nix         # Cross-class features (fonts, users, catppuccin, …)
 ```
 
 ## Conventions
 
-- Files under `modules/nixos/`, `modules/darwin/`, or `modules/programs/` declare modules of a single class (`nixos.*`, `darwin.*`, `homeManager.*`).
-- Files at the root of `modules/`, and files under `modules/desktop/`, declare composites for more than one class. For example, `fonts.nix` declares both `darwin.fonts` and `homeManager.fonts`.
-- `modules/base.nix` collects every feature composite into `nixos.base`, `darwin.base`, and `homeManager.base`. New features are registered there.
-- Hosts in `modules/hosts/` import `nixos.base` or `darwin.base` together with any opt-in extras such as `nixos.hyprland`, `nixos.gaming`, or `darwin.aerospace`.
-- Files and directories prefixed with `_` (for example `_hardware.nix`) are skipped by `import-tree` and imported explicitly where needed.
+- Files under `modules/darwin/` and `modules/programs/` declare modules of a single class (`darwin.*`, `homeManager.*`).
+- Files at the root of `modules/` declare composites for more than one class. For example, `fonts.nix` declares `darwin.fonts`.
+- `modules/base.nix` collects every feature into `darwin.base` and `homeManager.base`. New features are registered there.
+- Hosts in `modules/hosts/` import `darwin.base` plus any opt-in extras such as `darwin.aerospace`.
+
+## What's installed
+
+| Area | Tooling |
+|---|---|
+| Terminal | **Ghostty** (catppuccin) with tmux + zsh |
+| Editor | **Zed** with `vim_mode`, gopls + golangci-lint integration (gci → gofumpt → golines), nixd, ruff, pyright, tofu-ls, yamlls |
+| Shell | Zsh + Starship (k8s context + Azure subscription) + Atuin + FZF + extensive kubectl aliases |
+| Git | git + delta + lazygit |
+| K8s | kubectl, kubectx, k9s, kubelogin |
+| Cloud | azure-cli, opentofu |
+| Containers | podman + podman-tui + podman-compose + colima |
+| AI | claude-code, opencode, MCP (Nix MCP server) |
+| WM | Aerospace tiling |
+| Misc CLI | bat, btop, eza, fd, ripgrep, jq, dig, fastfetch, nh |
+| Mac apps | Raycast, Hidden Bar, Mos |
 
 ## How to use this repo for yourself
 
@@ -48,78 +58,58 @@ Fork this repository and clone the fork.
 
 ### 2. Replace personal settings
 
-[`modules/profile/preferences.nix`](modules/profile/preferences.nix) declares the personal settings shared across all hosts: name, email, GPG key, Catppuccin flavor, icon and cursor theme, fonts, locale, and timezone.
+[`modules/profile/preferences.nix`](modules/profile/preferences.nix) declares the personal settings shared across all hosts: name, email, GPG key, Catppuccin flavor, and fonts. Replace `modules/profile/avatar` with your own image.
 
-Replace the asset files with your own:
+### 3. Replace the host
 
-- `modules/profile/avatar`
-- `modules/profile/wallpaper.jpg`
-
-The remaining files in `modules/profile/` wire the `primaryUser` option into NixOS, Darwin, and Home Manager.
-
-### 3. Trim or replace hosts
-
-Remove hosts under `modules/hosts/` that do not apply. `energy/` is a NixOS example; `work-mac.nix` is a macOS example.
-
-### 4. Add a host
-
-For NixOS:
-
-```sh
-mkdir -p modules/hosts/laptop
-sudo nixos-generate-config --show-hardware-config > modules/hosts/laptop/_hardware.nix
-```
-
-`modules/hosts/laptop/default.nix`:
+[`modules/hosts/work-mac.nix`](modules/hosts/work-mac.nix) targets a specific Mac. Update the hostname (use `scutil --get LocalHostName`) and `primaryUser`:
 
 ```nix
 { config, ... }:
 let
-  inherit (config.flake.modules) nixos;
+  inherit (config.flake.modules) darwin;
 in
 {
-  configurations.nixos.laptop.module = {
+  configurations.darwin."<your-hostname>".module = {
     imports = [
-      ./_hardware.nix
-      nixos.base
-      nixos.hyprland
+      darwin.base
+      darwin.aerospace
     ];
 
-    primaryUser = "your-user";
-    system.stateVersion = "26.05";
+    primaryUser = "<your-username>";
+    system.stateVersion = 6;
   };
 }
 ```
 
-> [!IMPORTANT]
-> Substitute the placeholders before building:
+New host files are picked up by `import-tree` automatically (don't forget `git add` new files).
 
-- `laptop` (in both the directory path and `configurations.nixos.laptop.module`) — the machine's hostname; matches the flake output name used by the `Makefile`
-- `your-user` — the login username; must match the user account configured on the system
-- the feature list (`nixos.hyprland`, …) — adjust to taste
-
-For macOS:
-
-copy `modules/hosts/work-mac.nix` and substitute the same placeholders. The shape mirrors the NixOS example, with three differences: the attribute key is `configurations.darwin."<hostname>".module`, the base is `darwin.base` (plus macOS-only extras like `darwin.aerospace`), and there is no `_hardware.nix`.
-
-New host files are picked up by `import-tree` without further registration (but don't forget `git add .` new files).
-
-### 5. Build
+### 4. Build
 
 ```sh
-make nixos-rebuild     # NixOS
-make darwin-rebuild    # macOS
+make bootstrap-mac     # one-shot: install Nix and nix-darwin on a fresh Mac
+make darwin-rebuild    # apply system config
 make flake-check       # validate the flake
-make bootstrap-mac     # install Nix and nix-darwin on a fresh Mac
+make flake-update      # bump inputs
 ```
 
-`make help` lists all targets. The `Makefile` defaults to `.#$(hostname)`, so flake outputs named after the machine's hostname are selected automatically.
+`make help` lists all targets. The `Makefile` defaults to `.#$(hostname)`, so the flake output named after the machine's hostname is selected automatically.
+
+### 5. Install apps that aren't in nixpkgs
+
+`Ghostty.app` (nixpkgs builds it Linux-only) and `Zed.app` (if you prefer the official binary) are best installed via Homebrew or the official `.dmg`:
+
+```sh
+brew install --cask ghostty zed
+```
+
+The home-manager modules manage their config files; the app binaries are external.
 
 ## Adding modules
 
 - A new Home-Manager program lives in `modules/programs/<name>.nix` and declares `flake.modules.homeManager.<name>`. Register `homeManager.<name>` in `homeManager.base.imports` inside `modules/base.nix`.
-- A new NixOS-only or Darwin-only system feature lives in `modules/nixos/<name>.nix` or `modules/darwin/<name>.nix`, declares `flake.modules.{nixos,darwin}.<name>`, and is registered in the matching `*.base.imports` list.
-- A feature spanning more than one class lives at the root of `modules/`, or under `modules/desktop/` for compositor-adjacent features, and declares one composite per class. `fonts.nix` declares both `darwin.fonts` and `homeManager.fonts`, each registered in its own `base.imports`.
+- A new Darwin-only system feature lives in `modules/darwin/<name>.nix`, declares `flake.modules.darwin.<name>`, and is registered in `darwin.base.imports`.
+- A feature spanning more than one class lives at the root of `modules/` and declares one composite per class.
 
 ## License
 
