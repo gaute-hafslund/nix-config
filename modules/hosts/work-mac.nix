@@ -9,7 +9,7 @@ in
       darwin.aerospace
     ];
 
-    primaryUser = "gaute.hagen.hallingstad";
+    primaryUser = "gaute.hagen.hallingstad@hafslund.no";
     system.stateVersion = 6;
   };
 }
