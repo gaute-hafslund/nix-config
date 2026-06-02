@@ -4,12 +4,13 @@
     {
       # Manage Ghostty config + integrations only. The Ghostty.app itself is
       # installed via the official .dmg / Homebrew cask — `pkgs.ghostty` is
-      # marked Linux-only in nixpkgs.
+      # marked Linux-only in nixpkgs, so `installVimSyntax`/`installBatSyntax`
+      # have to stay off (they need a real package to copy files from).
       programs.ghostty = {
         enable = true;
         package = null;
-        installVimSyntax = true;
-        installBatSyntax = true;
+        installVimSyntax = false;
+        installBatSyntax = false;
         enableZshIntegration = true;
 
         settings = {
