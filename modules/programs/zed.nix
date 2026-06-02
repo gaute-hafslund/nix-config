@@ -1,14 +1,21 @@
 {
   flake.modules.homeManager.zed =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       home.packages = with pkgs; [
         # Go toolchain. happi.operator `make lint` uses gci/gofumpt/golines —
         # gci is broken in current nixpkgs, so on save we use goimports + gofumpt
         # + golines and rely on `make lint-fix` to enforce the project-specific
         # gci section ordering at PR time.
+        # `gotools` ships its own `modernize` that collides with gopls's — drop
+        # it to lowPrio so buildEnv prefers gopls but keeps goimports etc.
         gopls
-        gotools
+        (lib.lowPrio gotools)
         golangci-lint
         gofumpt
         golines
@@ -20,7 +27,7 @@
         lua-language-server
         markdownlint-cli
         nixd
-        nixfmt-rfc-style
+        nixfmt
         prettier
         pyright
         ruff
