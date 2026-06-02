@@ -3,13 +3,13 @@ let
   inherit (config.flake.modules) darwin;
 in
 {
-  configurations.darwin."PL-OLX-KCGXHGK3PY".module = {
+  configurations.darwin."AFC-IMC-K33H7QJ9KD".module = {
     imports = [
       darwin.base
       darwin.aerospace
     ];
 
-    primaryUser = "alexander.nabokikh";
+    primaryUser = "gaute.hagen.hallingstad";
     system.stateVersion = 6;
   };
 }

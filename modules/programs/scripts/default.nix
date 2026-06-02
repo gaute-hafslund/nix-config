@@ -7,7 +7,6 @@
         "docker"
         "fif"
         "fkill"
-        "ks"
         "pull-all"
         "traverser"
       ];

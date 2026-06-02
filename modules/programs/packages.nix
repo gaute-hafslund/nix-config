@@ -1,47 +1,28 @@
 {
   flake.modules.homeManager.packages =
+    { pkgs, ... }:
     {
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      home.packages =
-        with pkgs;
-        [
-          awscli2
-          brave
-          dig
-          eza
-          fd
-          jq
-          nh
-          nodejs
-          openconnect
-          opentofu
-          pipenv
-          podman-compose
-          podman-tui
-          python3
-          ripgrep
-          telegram-desktop
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          anki-bin
-          colima
-          hidden-bar
-          mos
-          podman
-          raycast
-        ]
-        ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
-          anki
-          gcc
-          gnumake
-          killall
-          tesseract
-          unzip
-          wl-clipboard
-        ];
+      home.packages = with pkgs; [
+        azure-cli
+        colima
+        dig
+        eza
+        fd
+        hidden-bar
+        jq
+        kubelogin
+        mos
+        nh
+        nodejs
+        openconnect
+        opentofu
+        pipenv
+        podman
+        podman-compose
+        podman-tui
+        python3
+        raycast
+        ripgrep
+      ];
     };
 }

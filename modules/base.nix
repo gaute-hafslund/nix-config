@@ -2,7 +2,6 @@
 let
   inherit (config.flake.modules)
     generic
-    nixos
     darwin
     homeManager
     ;
@@ -14,21 +13,6 @@ let
   ];
 in
 {
-  flake.modules.nixos.base = {
-    imports = commonImports ++ [
-      nixos.audio
-      nixos.bluetooth
-      nixos.boot
-      nixos.containers
-      nixos.locale
-      nixos.networking
-      nixos.services
-      nixos.users
-      nixos.zsh
-    ];
-    home-manager.sharedModules = [ homeManager.base ];
-  };
-
   flake.modules.darwin.base = {
     imports = commonImports ++ [
       darwin.fonts
@@ -44,27 +28,25 @@ in
   flake.modules.homeManager.base = {
     imports = [
       generic.profile
-      homeManager.alacritty
       homeManager.atuin
       homeManager.bat
       homeManager.btop
       homeManager.catppuccin
       homeManager.claudeCode
       homeManager.fastfetch
-      homeManager.fonts
       homeManager.fzf
+      homeManager.ghostty
       homeManager.git
       homeManager.go
       homeManager.gpg
-      homeManager.granted
       homeManager.k8s
       homeManager.mcp
-      homeManager.neovim
       homeManager.opencode
       homeManager.packages
       homeManager.scripts
       homeManager.starship
       homeManager.tmux
+      homeManager.zed
       homeManager.zsh
     ];
   };

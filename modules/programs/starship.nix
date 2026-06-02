@@ -10,6 +10,12 @@
         aws = {
           disabled = true;
         };
+        azure = {
+          disabled = false;
+          format = "[$symbol($subscription)]($style) ";
+          symbol = "󰠅 ";
+          style = "blue bold";
+        };
         docker_context = {
           symbol = " ";
         };
