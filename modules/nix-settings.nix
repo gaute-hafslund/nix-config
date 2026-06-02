@@ -15,16 +15,9 @@
           lib.filterAttrs (_: lib.isType "flake") inputs
         );
 
-        settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-        };
-
-        optimise.automatic = true;
-
-        nixPath = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) [ "/etc/nix/path" ];
+        # nix.settings / optimise.automatic / nixPath etc. are managed by
+        # Determinate on this Mac (nix.enable = false in the host). Keeping
+        # only the registry, which home-manager also writes regardless.
       };
 
       environment.etc = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) (
