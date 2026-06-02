@@ -1,16 +1,6 @@
 {
   flake.modules.homeManager.zed =
     { config, pkgs, ... }:
-    let
-      catppuccinFlavor =
-        {
-          latte = "Latte";
-          frappe = "Frappé";
-          macchiato = "Macchiato";
-          mocha = "Mocha";
-        }
-        .${config.profile.appearance.catppuccin.flavor};
-    in
     {
       home.packages = with pkgs; [
         # Go toolchain. happi.operator `make lint` uses gci/gofumpt/golines —
@@ -62,9 +52,7 @@
         ];
 
         userSettings = {
-          theme = "Catppuccin ${catppuccinFlavor}";
-          icon_theme = "Catppuccin ${catppuccinFlavor}";
-
+          # theme + icon_theme are set by the catppuccin home-manager module
           vim_mode = true;
           relative_line_numbers = true;
           cursor_blink = false;
