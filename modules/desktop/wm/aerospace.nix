@@ -3,6 +3,7 @@
     services.aerospace = {
       enable = true;
       settings = {
+        config-version = 2;
         enable-normalization-flatten-containers = true;
         enable-normalization-opposite-orientation-for-nested-containers = true;
         accordion-padding = 30;
@@ -31,9 +32,9 @@
 
         mode = {
           main.binding = {
-            alt-shift-enter = "exec-and-forget open -na alacritty";
-            alt-shift-b = "exec-and-forget open -a \"Brave Browser\"";
-            alt-shift-t = "exec-and-forget open -a \"Telegram\"";
+            alt-shift-enter = "exec-and-forget open -na Ghostty";
+            alt-shift-b = "exec-and-forget open -a \"Google Chrome\"";
+            alt-shift-t = "exec-and-forget open -a \"Microsoft Teams\"";
             alt-shift-f = "exec-and-forget open -a Finder";
 
             alt-q = "close";
@@ -123,15 +124,15 @@
 
         on-window-detected = [
           {
-            "if".app-id = "com.brave.Browser";
+            "if".app-id = "com.google.Chrome";
             run = "move-node-to-workspace 1";
           }
           {
-            "if".app-id = "org.alacritty";
+            "if".app-id = "com.mitchellh.ghostty";
             run = "move-node-to-workspace 2";
           }
           {
-            "if".app-id = "com.tdesktop.Telegram";
+            "if".app-id = "com.microsoft.teams2";
             run = "move-node-to-workspace 3";
           }
           {

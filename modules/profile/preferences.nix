@@ -90,14 +90,14 @@
           fonts = {
             ui = {
               family = "Inter";
-              size = 11;
+              size = 13;
               package = pkgs.inter;
             };
 
             monospace = {
               family = "JetBrainsMono Nerd Font Mono";
               package = pkgs.nerd-fonts.jetbrains-mono;
-              size = 13;
+              size = 15;
             };
 
             terminal = {
