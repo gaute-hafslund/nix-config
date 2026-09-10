@@ -6,6 +6,7 @@
       ...
     }:
     {
+      home-manager.backupFileExtension = "bak";
       home-manager.users.${config.primaryUser} = {
         programs.home-manager.enable = true;
         home = {
