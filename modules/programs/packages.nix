@@ -6,6 +6,7 @@
         azure-cli
         colima
         dig
+        docker
         eza
         fd
         hidden-bar

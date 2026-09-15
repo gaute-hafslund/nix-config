@@ -203,7 +203,7 @@
 
       home.packages = with pkgs; [
         (writeShellScriptBin "zed" ''
-          exec "${zed-editor}/Applications/Zed.app/Contents/MacOS/zed" "$@"
+          nohup "${zed-editor}/Applications/Zed.app/Contents/MacOS/zed" "$@" > /dev/null 2>&1 &
         '')
 
         gopls

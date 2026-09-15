@@ -17,6 +17,10 @@
             else
               "/home/${config.primaryUser}";
           stateVersion = "26.05";
+          sessionPath = [
+            "/opt/homebrew/bin"
+            "$HOME/.local/bin"
+          ];
         };
       };
     };

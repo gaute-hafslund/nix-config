@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '{\"systemMessage\": \"🎯 Check: Do you understand the problem? Clarified what is needed? Ask questions if unsure.\"}'",
+            "statusMessage": "Reviewing approach..."
+          }
+        ]
+      }
+    ]
+  }
+}
