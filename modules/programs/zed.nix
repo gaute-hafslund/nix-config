@@ -202,8 +202,12 @@
       };
 
       home.packages = with pkgs; [
+        # Zed ships two binaries: the GUI app (Contents/MacOS/zed) and a CLI
+        # launcher (Contents/MacOS/cli, exposed as `zeditor`). Only the CLI can
+        # hand paths to an already-running instance; invoking the GUI binary
+        # directly just does a single-instance handshake and drops its argv.
         (writeShellScriptBin "zed" ''
-          nohup "${zed-editor}/Applications/Zed.app/Contents/MacOS/zed" "$@" > /dev/null 2>&1 &
+          exec ${lib.getExe' zed-editor "zeditor"} "$@"
         '')
 
         gopls

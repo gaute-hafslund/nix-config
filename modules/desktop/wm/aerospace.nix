@@ -132,12 +132,28 @@
             run = "move-node-to-workspace 2";
           }
           {
+            "if".app-id = "dev.zed.Zed";
+            run = "move-node-to-workspace 2";
+          }
+          {
             "if".app-id = "com.microsoft.teams2";
             run = "move-node-to-workspace 3";
           }
           {
-            "if".app-id = "us.zoom.xos";
+            "if".app-id = "com.microsoft.Outlook";
+            run = "move-node-to-workspace 3";
+          }
+          {
+            "if".app-id = "com.microsoft.edgemac";
+            run = "move-node-to-workspace 4";
+          }
+          {
+            "if".app-id = "com.spotify.client";
             run = "move-node-to-workspace 5";
+          }
+          {
+            "if".app-id = "com.apple.Notes";
+            run = "move-node-to-workspace 6";
           }
         ];
       };

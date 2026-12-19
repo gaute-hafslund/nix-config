@@ -6,7 +6,7 @@ Vimium defaults used in Chrome.
 ## Table of contents
 - [AeroSpace (window manager)](#aerospace-window-manager)
 - [macOS hotkeys](#macos-hotkeys)
-- [tmux](#tmux)
+- [Zellij](#zellij)
 - [Ghostty](#ghostty)
 - [Zsh](#zsh)
 - [fzf](#fzf)
@@ -80,25 +80,25 @@ Source: `modules/darwin/keyboard.nix`
 
 ---
 
-## tmux
+## Zellij
 
-Source: `modules/programs/tmux.nix` — prefix is `ctrl+q`.
+Source: `modules/programs/zellij.nix` — zellij's default modal keys, no prefix.
 
-### Pane navigation (no prefix, vim-aware)
+### Always available
 | Keys | Action |
 |---|---|
-| `ctrl+h` / `j` / `k` / `l` | Select pane left/down/up/right (passes through to vim/fzf/atuin) |
-| `shift+↑` / `↓` / `←` / `→` | Resize pane by 8 |
-| `ctrl+f` | Open `cd-to-project` in window 10 |
+| `ctrl+f` | Open `cd-to-project` in a floating pane (opens the chosen project as a new tab) |
 
-### With prefix `ctrl+q`
-| Keys | Action |
+### Modes (enter with the key, then act; `esc` returns to normal)
+| Keys | Mode |
 |---|---|
-| `v` | Split window vertically |
-| `s` | Split window horizontally |
-| `r` | Rename window |
-| `R` | Reload tmux config |
-| `ctrl+l` | Send literal `C-l` (clear) |
+| `ctrl+p` | Pane — `n` new pane, `r` / `d` split right / down, `x` close, `h`/`j`/`k`/`l` move, `f` fullscreen |
+| `ctrl+t` | Tab — `n` new tab, `x` close, `h` / `l` prev / next, `r` rename, `1`–`9` jump |
+| `ctrl+n` | Resize — `h`/`j`/`k`/`l` grow/shrink |
+| `ctrl+h` | Move pane |
+| `ctrl+s` | Scroll / search |
+| `ctrl+o` | Session — detach with `d` |
+| `ctrl+g` | Locked — passes every key through to the program (use inside vim) |
 
 ---
 

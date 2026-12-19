@@ -23,7 +23,7 @@ every file under `modules/` is auto-imported by [`import-tree`](https://github.c
     ├── hosts/        # Host definitions (one per Mac)
     ├── darwin/       # macOS system features (keyboard, sudo, system-preferences)
     ├── desktop/wm/   # Window manager (aerospace)
-    ├── programs/     # Home-Manager program modules (ghostty, zed, git, tmux, zsh, …)
+    ├── programs/     # Home-Manager program modules (ghostty, zed, git, zellij, zsh, …)
     └── *.nix         # Cross-class features (fonts, users, catppuccin, …)
 ```
 
@@ -38,7 +38,7 @@ every file under `modules/` is auto-imported by [`import-tree`](https://github.c
 
 | Area | Tooling |
 |---|---|
-| Terminal | **Ghostty** (catppuccin) with tmux + zsh |
+| Terminal | **Ghostty** (catppuccin) with zellij + zsh |
 | Editor | **Zed** with `vim_mode`, gopls + golangci-lint integration (gci → gofumpt → golines), nixd, ruff, pyright, tofu-ls, yamlls |
 | Shell | Zsh + Starship (k8s context + Azure subscription) + Atuin + FZF + extensive kubectl aliases |
 | Git | git + delta + lazygit |

@@ -45,8 +45,8 @@ in
       homeManager.packages
       homeManager.scripts
       homeManager.starship
-      homeManager.tmux
       homeManager.zed
+      homeManager.zellij
       homeManager.zsh
     ];
   };

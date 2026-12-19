@@ -18,7 +18,7 @@
           font-size = config.profile.appearance.fonts.terminal.size.darwin;
           theme = "catppuccin-${config.profile.appearance.catppuccin.flavor}";
 
-          command = "${pkgs.zsh}/bin/zsh -l -c 'tmux attach || tmux'";
+          command = "${pkgs.zsh}/bin/zsh -l -c 'zellij attach --create main'";
 
           window-decoration = false;
           window-padding-x = 6;

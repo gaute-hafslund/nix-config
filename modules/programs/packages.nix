@@ -14,6 +14,7 @@
         kubelogin
         mos
         nh
+        nmap
         nodejs
         openconnect
         opentofu

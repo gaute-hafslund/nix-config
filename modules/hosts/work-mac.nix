@@ -15,11 +15,5 @@ in
     # Nix itself is managed by Determinate's daemon, not by nix-darwin.
     nix.enable = false;
 
-    homebrew = {
-      enable = true;
-      brews = [
-        "azure-cli"
-      ];
-    };
   };
 }

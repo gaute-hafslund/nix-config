@@ -4,5 +4,5 @@ set -euo pipefail
 
 selected=$(fd --type d --hidden --min-depth 1 --max-depth 2 --exclude .git . "$HOME/Documents/repositories" | fzf)
 if [ -n "$selected" ]; then
-  tmux new-window -c "$selected" -n "$(basename "$selected")" || exit
+  zellij action new-tab --cwd "$selected" --name "$(basename "$selected")" || exit
 fi
